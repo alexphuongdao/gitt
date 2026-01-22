@@ -1,0 +1,16 @@
+{
+  "name": "microservices-platform",
+  "version": "1.0.0",
+  "description": "A modern microservices platform",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces"
+  }
+}
