@@ -22,10 +22,16 @@ app.get('/api/users', (req, res) => {
 });
 
 app.post('/api/users', (req, res) => {
+  // Validate request body
+  if (!req.body.name || req.body.name.trim() === '') {
+    return res.status(400).json({ error: 'Name is required' });
+  }
+
   const newUser = {
     id: 3,
     name: req.body.name,
-    role: req.body.role || 'user'
+    role: req.body.role || 'user',
+    createdAt: new Date()
   };
   res.status(201).json(newUser);
 });
